@@ -1,1 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakariya Spoken English Classes — Speak with Confidence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        dm: ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; overflow-x: hidden; }
 
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+        .font-dm { font-family: 'DM Sans', sans-serif; }
+
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+
+        .glow-blob {
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, #34d399 0%, #047857 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+        }
+        .card-hover:hover {
+            border-color: rgba(16,185,129,0.3);
+            box-shadow: 0 0 30px -5px rgba(16,185,129,0.1);
+            transform: translateY(-4px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .pulse-dot { animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-up { animation: slideUp 0.6s ease-out forwards; }
+        .slide-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .slide-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .slide-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .slide-up-delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .toast {
+            animation: slideInRight 0.4s ease-out, fadeOut 0.4s ease-in 2.6s forwards;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        .modal-overlay {
+            animation: fadeInOverlay 0.3s ease-out;
+        }
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            animation: scaleIn 0.3s ease-out;
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .active-nav { color: #34d399 !important; }
+
+        .testimonial-track {
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+        .faq-answer.open {
+            max-height: 300px;
+            padding-top: 12px;
+            padding-bottom: 4px;
+        }
+
+        .counter { font-variant-numeric: tabular-nums; }
+
+        #back-to-top {
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .progress-ring {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="fixed inset-0 z-[100] bg-[#0a0a0a] flex items-center justify-center">
+        <div class="flex flex-col items-center gap-4">
+            <div class="w-12 h-12 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-neutral-400 text-sm font-medium tracking-wide">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[90] flex flex-col gap-3"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 border-b border-white/5 transition-all duration-300" style="background:rgba(10,10,10,0.8);backdrop-filter:blur(12px);">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                    <span class="iconify text-emerald-400" data-icon="mdi:microphone" data-width="18"></span>
+                </div>
+                <span class="font-dm font-semibold text-lg tracking-tight">Zakariya<span class="text-emerald-400">English</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors duration-150 active-nav">Home</a>
+                <a href="#about" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors duration-150">About</a>
+                <a href="#courses" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors duration-150">Courses</a>
+                <a href="#features" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors duration-150">Why Us</a>
+                <a href="#testimonials" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors duration-150">Reviews</a>
+                <a href="#faq" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors duration-150">FAQ</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#enroll" class="hidden sm:inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-5 py-2.5 rounded-full hover:scale-105 active:scale-95 transition-transform duration-150">
+                    Enroll Now
+                    <span class="iconify" data-icon="mdi:arrow-right" data-width="16"></span>
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors">
+                    <span class="iconify text-white" data-icon="mdi:menu" data-width="24"></span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-white/5 bg-[#0a0a0a]/95 backdrop-blur-xl">
+            <div class="px-6 py-4 flex flex-col gap-3">
+                <a href="#home" class="mobile-nav text-sm text-neutral-400 hover:text-white py-2 transition-colors">Home</a>
+                <a href="#about" class="mobile-nav text-sm text-neutral-400 hover:text-white py-2 transition-colors">About</a>
+                <a href="#courses" class="mobile-nav text-sm text-neutral-400 hover:text-white py-2 transition-colors">Courses</a>
+                <a href="#features" class="mobile-nav text-sm text-neutral-400 hover:text-white py-2 transition-colors">Why Us</a>
+                <a href="#testimonials" class="mobile-nav text-sm text-neutral-400 hover:text-white py-2 transition-colors">Reviews</a>
+                <a href="#faq" class="mobile-nav text-sm text-neutral-400 hover:text-white py-2 transition-colors">FAQ</a>
+                <a href="#enroll" class="inline-flex items-center justify-center gap-2 bg-white text-black text-sm font-medium px-5 py-2.5 rounded-full mt-2">Enroll Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-24 overflow-hidden">
+        <div class="bg-grid absolute inset-0 z-0"></div>
+        <div class="glow-blob" style="top:-200px;left:50%;transform:translateX(-50%);"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+            <!-- Badge -->
+            <div class="slide-up inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-1.5 mb-8">
+                <span class="w-2 h-2 bg-emerald-400 rounded-full pulse-dot"></span>
+                <span class="text-emerald-400 text-xs font-medium tracking-wide">New Batch Starting — 14th May 2025</span>
+            </div>
+
+            <h1 class="slide-up slide-up-delay-1 font-dm font-light text-4xl sm:text-5xl md:text-7xl lg:text-8xl tracking-tighter leading-none mb-6">
+                Speak English<br>
+                <span class="hero-gradient">with Confidence</span>
+            </h1>
+
+            <p class="slide-up slide-up-delay-2 text-neutral-400 text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                Transform your English speaking skills with expert guidance. Join 1000+ students who've already chosen the path to fluent communication.
+            </p>
+
+            <div class="slide-up slide-up-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="#enroll" class="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-8 py-3.5 rounded-full hover:scale-105 active:scale-95 transition-transform duration-150 shadow-2xl">
+                    Start Learning Today
+                    <span class="iconify" data-icon="mdi:arrow-right" data-width="18"></span>
+                </a>
+                <a href="#courses" class="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-white text-sm font-medium px-8 py-3.5 rounded-full hover:border-white/20 transition-colors duration-150">
+                    <span class="iconify text-emerald-400" data-icon="mdi:play-circle-outline" data-width="20"></span>
+                    Explore Courses
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="slide-up slide-up-delay-4 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
+                <div class="text-center">
+                    <div class="font-dm text-3xl md:text-4xl font-light text-white counter" data-target="1000">0</div>
+                    <div class="text-xs text-neutral-500 mt-1">Happy Students</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-dm text-3xl md:text-4xl font-light text-white counter" data-target="5">0</div>
+                    <div class="text-xs text-neutral-500 mt-1">Course Modules</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-dm text-3xl md:text-4xl font-light text-white counter" data-target="98">0</div>
+                    <div class="text-xs text-neutral-500 mt-1">Success Rate %</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-dm text-3xl md:text-4xl font-light text-white counter" data-target="45">0</div>
+                    <div class="text-xs text-neutral-500 mt-1">Min Daily Class</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 mb-6">
+                        <span class="text-emerald-400 text-xs font-medium">About Us</span>
+                    </div>
+                    <h2 class="font-dm font-light text-3xl md:text-5xl tracking-tight leading-tight mb-6">
+                        Better English.<br><span class="hero-gradient">Better Future.</span>
+                    </h2>
+                    <p class="text-neutral-400 text-base leading-relaxed mb-6">
+                        Zakariya Spoken English Classes, led by <strong class="text-white font-medium">Mufti Zakariya</strong>, is dedicated to empowering individuals with confident English communication skills. Our proven methodology combines practical conversation practice with structured grammar instruction.
+                    </p>
+                    <p class="text-neutral-400 text-base leading-relaxed mb-8">
+                        Whether you're a beginner or looking to polish your skills, our online classes are designed to fit your schedule and accelerate your learning journey.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-neutral-300">
+                            <span class="iconify text-emerald-400" data-icon="mdi:check-circle" data-width="14"></span> Online Classes
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-neutral-300">
+                            <span class="iconify text-emerald-400" data-icon="mdi:check-circle" data-width="14"></span> Live Sessions
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-neutral-300">
+                            <span class="iconify text-emerald-400" data-icon="mdi:check-circle" data-width="14"></span> Personal Attention
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-neutral-300">
+                            <span class="iconify text-emerald-400" data-icon="mdi:check-circle" data-width="14"></span> Affordable Fees
+                        </span>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="rounded-2xl overflow-hidden border border-white/10 bg-neutral-900/50">
+                        <img src="https://picsum.photos/seed/english-class-mentor/600/500.jpg" alt="English Class" class="w-full h-auto object-cover opacity-80">
+                    </div>
+                    <!-- Floating card -->
+                    <div class="absolute -bottom-6 -left-6 bg-neutral-900 border border-white/10 rounded-xl p-4 shadow-2xl float-anim">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-emerald-500/20 rounded-full flex items-center justify-center">
+                                <span class="iconify text-emerald-400" data-icon="mdi:account-voice" data-width="20"></span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium">Mufti Zakariya</div>
+                                <div class="text-xs text-neutral-500">English Mentor</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Second floating card -->
+                    <div class="absolute -top-4 -right-4 bg-neutral-900 border border-emerald-500/20 rounded-xl p-3 shadow-2xl float-anim" style="animation-delay: 1s;">
+                        <div class="flex items-center gap-2">
+                            <span class="iconify text-emerald-400" data-icon="mdi:star" data-width="16"></span>
+                            <span class="text-sm font-medium">4.9 Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="relative py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 mb-6">
+                    <span class="text-emerald-400 text-xs font-medium">Our Courses</span>
+                </div>
+                <h2 class="font-dm font-light text-3xl md:text-5xl tracking-tight mb-4">
+                    What You'll <span class="hero-gradient">Learn</span>
+                </h2>
+                <p class="text-neutral-400 text-lg font-light max-w-xl mx-auto">
+                    Comprehensive modules designed to take you from hesitation to fluency.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Course 1 -->
+                <div class="card-hover bg-neutral-900/50 border border-white/10 rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-emerald-500/10 transition-colors duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-5">
+                            <span class="iconify text-emerald-400" data-icon="mdi:microphone-outline" data-width="24"></span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Spoken English</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                            Master the art of everyday conversation. Build confidence to speak fluently in any situation — from casual chats to professional discussions.
+                        </p>
+                        <div class="flex items-center gap-2 text-emerald-400 text-sm font-medium">
+                            <span>Learn More</span>
+                            <span class="iconify group-hover:translate-x-1 transition-transform duration-150" data-icon="mdi:arrow-right" data-width="16"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="card-hover bg-neutral-900/50 border border-white/10 rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-blue-500/10 transition-colors duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-5">
+                            <span class="iconify text-blue-400" data-icon="mdi:book-open-page-variant-outline" data-width="24"></span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Grammar & Vocabulary</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                            Build a strong foundation with essential grammar rules and expand your vocabulary to express yourself precisely and eloquently.
+                        </p>
+                        <div class="flex items-center gap-2 text-blue-400 text-sm font-medium">
+                            <span>Learn More</span>
+                            <span class="iconify group-hover:translate-x-1 transition-transform duration-150" data-icon="mdi:arrow-right" data-width="16"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="card-hover bg-neutral-900/50 border border-white/10 rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-purple-500/10 transition-colors duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-5">
+                            <span class="iconify text-purple-400" data-icon="mdi:headphones" data-width="24"></span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Listening Skills</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                            Develop sharp listening comprehension. Understand different accents, follow conversations, and respond naturally in real time.
+                        </p>
+                        <div class="flex items-center gap-2 text-purple-400 text-sm font-medium">
+                            <span>Learn More</span>
+                            <span class="iconify group-hover:translate-x-1 transition-transform duration-150" data-icon="mdi:arrow-right" data-width="16"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="card-hover bg-neutral-900/50 border border-white/10 rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-pink-500/10 transition-colors duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-pink-500/10 rounded-xl flex items-center justify-center mb-5">
+                            <span class="iconify text-pink-400" data-icon="mdi:text-to-speech" data-width="24"></span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Pronunciation Training</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                            Perfect your pronunciation with focused drills and phonetic training. Sound natural and be understood clearly by native speakers.
+                        </p>
+                        <div class="flex items-center gap-2 text-pink-400 text-sm font-medium">
+                            <span>Learn More</span>
+                            <span class="iconify group-hover:translate-x-1 transition-transform duration-150" data-icon="mdi:arrow-right" data-width="16"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="card-hover bg-neutral-900/50 border border-white/10 rounded-2xl p-8 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-500/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-yellow-500/10 transition-colors duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-yellow-500/10 rounded-xl flex items-center justify-center mb-5">
+                            <span class="iconify text-yellow-400" data-icon="mdi:briefcase-outline" data-width="24"></span>
+                        </div>
+                        <h3 class="text-xl font-medium mb-3">Professional English</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                            Excel in business communication — emails, presentations, meetings, and interviews. Speak the language of the professional world.
+                        </p>
+                        <div class="flex items-center gap-2 text-yellow-400 text-sm font-medium">
+                            <span>Learn More</span>
+                            <span class="iconify group-hover:translate-x-1 transition-transform duration-150" data-icon="mdi:arrow-right" data-width="16"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6: CTA Card -->
+                <div class="relative bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border border-emerald-500/20 rounded-2xl p-8 flex flex-col justify-center items-center text-center">
+                    <div class="w-14 h-14 bg-emerald-500/20 rounded-full flex items-center justify-center mb-5">
+                        <span class="iconify text-emerald-400" data-icon="mdi:rocket-launch-outline" data-width="28"></span>
+                    </div>
+                    <h3 class="text-xl font-medium mb-3">Ready to Start?</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-5">
+                        New batch begins 14th May. Limited seats available — reserve yours today!
+                    </p>
+                    <a href="#enroll" class="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-6 py-2.5 rounded-full hover:scale-105 active:scale-95 transition-transform duration-150">
+                        Enroll Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="relative py-24 overflow-hidden">
+        <div class="glow-blob" style="top:0;right:-300px;"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 mb-6">
+                    <span class="text-emerald-400 text-xs font-medium">Why Choose Us</span>
+                </div>
+                <h2 class="font-dm font-light text-3xl md:text-5xl tracking-tight mb-4">
+                    The Zakariya <span class="hero-gradient">Advantage</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="card-hover flex gap-4 bg-neutral-900/50 border border-white/10 rounded-2xl p-6">
+                    <div class="w-10 h-10 bg-emerald-500/10 rounded-lg flex-shrink-0 flex items-center justify-center">
+                        <span class="iconify text-emerald-400" data-icon="mdi:video-outline" data-width="20"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-medium mb-1">Live Online Classes</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Interactive live sessions from the comfort of your home. No commuting, no hassle.</p>
+                    </div>
+                </div>
+                <div class="card-hover flex gap-4 bg-neutral-900/50 border border-white/10 rounded-2xl p-6">
+                    <div class="w-10 h-10 bg-blue-500/10 rounded-lg flex-shrink-0 flex items-center justify-center">
+                        <span class="iconify text-blue-400" data-icon="mdi:account-group-outline" data-width="20"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-medium mb-1">Small Batch Size</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Limited students per batch ensuring personal attention and maximum practice time.</p>
+                    </div>
+                </div>
+                <div class="card-hover flex gap-4 bg-neutral-900/50 border border-white/10 rounded-2xl p-6">
+                    <div class="w-10 h-10 bg-purple-500/10 rounded-lg flex-shrink-0 flex items-center justify-center">
+                        <span class="iconify text-purple-400" data-icon="mdi:clock-outline" data-width="20"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-medium mb-1">Flexible Timing</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Evening classes at 9:00–9:45 PM designed for working professionals and students.</p>
+                    </div>
+                </div>
+                <div class="card-hover flex gap-4 bg-neutral-900/50 border border-white/10 rounded-2xl p-6">
+                    <div class="w-10 h-10 bg-pink-500/10 rounded-lg flex-shrink-0 flex items-center justify-center">
+                        <span class="iconify text-pink-400" data-icon="mdi:certificate-outline" data-width="20"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-medium mb-1">Certificate Provided</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Receive a certificate upon course completion to showcase your achievement.</p>
+                    </div>
+                </div>
+                <div class="card-hover flex gap-4 bg-neutral-900/50 border border-white/10 rounded-2xl p-6">
+                    <div class="w-10 h-10 bg-yellow-500/10 rounded-lg flex-shrink-0 flex items-center justify-center">
+                        <span class="iconify text-yellow-400" data-icon="mdi:notebook-outline" data-width="20"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-medium mb-1">Study Material Included</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Comprehensive notes, worksheets, and practice material provided at no extra cost.</p>
+                    </div>
+                </div>
+                <div class="card-hover flex gap-4 bg-neutral-900/50 border border-white/10 rounded-2xl p-6">
+                    <div class="w-10 h-10 bg-orange-500/10 rounded-lg flex-shrink-0 flex items-center justify-center">
+                        <span class="iconify text-orange-400" data-icon="mdi:repeat" data-width="20"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-medium mb-1">Repeat Classes Free</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Missed a class? Re-attend any session in a future batch absolutely free.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="relative py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-neutral-900/50 border border-white/10 rounded-2xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 via-blue-500 to-purple-500"></div>
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 mb-6">
+                            <span class="w-2 h-2 bg-emerald-400 rounded-full pulse-dot"></span>
+                            <span class="text-emerald-400 text-xs font-medium">Upcoming Batch</span>
+                        </div>
+                        <h2 class="font-dm font-light text-3xl md:text-4xl tracking-tight mb-4">
+                            New Batch Starting<br><span class="hero-gradient">14th May 2025</span>
+                        </h2>
+                        <p class="text-neutral-400 text-base leading-relaxed mb-6">
+                            Don't miss this opportunity to transform your English speaking skills. Seats are filling up fast!
+                        </p>
+                        <a href="#enroll" class="inline-flex items-center gap-2 bg-white text-black text-sm font-medium px-6 py-3 rounded-full hover:scale-105 active:scale-95 transition-transform duration-150">
+                            Reserve Your Seat
+                            <span class="iconify" data-icon="mdi:arrow-right" data-width="16"></span>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-5 text-center">
+                            <span class="iconify text-emerald-400 mx-auto mb-2" data-icon="mdi:calendar-outline" data-width="24"></span>
+                            <div class="text-xs text-neutral-500 mb-1">Start Date</div>
+                            <div class="text-sm font-medium">14 May 2025</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-5 text-center">
+                            <span class="iconify text-blue-400 mx-auto mb-2" data-icon="mdi:clock-outline" data-width="24"></span>
+                            <div class="text-xs text-neutral-500 mb-1">Class Time</div>
+                            <div class="text-sm font-medium">9:00 – 9:45 PM</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-5 text-center">
+                            <span class="iconify text-purple-400 mx-auto mb-2" data-icon="mdi:laptop" data-width="24"></span>
+                            <div class="text-xs text-neutral-500 mb-1">Mode</div>
+                            <div class="text-sm font-medium">Online Live</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-5 text-center">
+                            <span class="iconify text-pink-400 mx-auto mb-2" data-icon="mdi:timer-sand" data-width="24"></span>
+                            <div class="text-xs text-neutral-500 mb-1">Duration</div>
+                            <div class="text-sm font-medium">45 Min / Day</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="relative py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 mb-6">
+                    <span class="text-emerald-400 text-xs font-medium">Student Reviews</span>
+                </div>
+                <h2 class="font-dm font-light text-3xl md:text-5xl tracking-tight mb-4">
+                    What Our Students <span class="hero-gradient">Say</span>
+                </h2>
+            </div>
+
+            <div class="relative max-w-3xl mx-auto">
+                <div class="overflow-hidden rounded-2xl">
+                    <div id="testimonial-track" class="testimonial-track flex">
+                        <!-- Testimonial 1 -->
+                        <div class="w-full flex-shrink-0 bg-neutral-900/50 border border-white/10 rounded-2xl p-8 md:p-10">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                            </div>
+                            <p class="text-neutral-300 text-base leading-relaxed mb-6 italic">
+                                "Before joining Zakariya Sir's class, I was hesitant to speak even a single sentence in English. Now I can confidently participate in group discussions at my workplace. The teaching method is exceptional!"
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-sm font-medium">RA</div>
+                                <div>
+                                    <div class="text-sm font-medium">Rahul A.</div>
+                                    <div class="text-xs text-neutral-500">Software Engineer</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div class="w-full flex-shrink-0 bg-neutral-900/50 border border-white/10 rounded-2xl p-8 md:p-10">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                            </div>
+                            <p class="text-neutral-300 text-base leading-relaxed mb-6 italic">
+                                "The grammar and vocabulary sessions are incredibly well-structured. Zakariya Sir makes even the most complex rules easy to understand. I've seen a remarkable improvement in just 2 months!"
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-sm font-medium">SP</div>
+                                <div>
+                                    <div class="text-sm font-medium">Sana P.</div>
+                                    <div class="text-xs text-neutral-500">College Student</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div class="w-full flex-shrink-0 bg-neutral-900/50 border border-white/10 rounded-2xl p-8 md:p-10">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star" data-width="18"></span>
+                                <span class="iconify text-yellow-400" data-icon="mdi:star-half-full" data-width="18"></span>
+                            </div>
+                            <p class="text-neutral-300 text-base leading-relaxed mb-6 italic">
+                                "I was preparing for job interviews and needed to improve my English quickly. The professional English module gave me the confidence I needed. I cracked my interview! Highly recommended."
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 text-sm font-medium">AK</div>
+                                <div>
+                                    <div class="text-sm font-medium">Ahmed K.</div>
+                                    <div class="text-xs text-neutral-500">Job Aspirant</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Controls -->
+                <div class="flex items-center justify-center gap-4 mt-6">
+                    <button onclick="moveTestimonial(-1)" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-white/30 transition-colors">
+                        <span class="iconify text-white" data-icon="mdi:chevron-left" data-width="20"></span>
+                    </button>
+                    <div class="flex gap-2" id="testimonial-dots"></div>
+                    <button onclick="moveTestimonial(1)" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-white/30 transition-colors">
+                        <span class="iconify text-white" data-icon="mdi:chevron-right" data-width="20"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="relative py-24">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 mb-6">
+                    <span class="text-emerald-400 text-xs font-medium">FAQ</span>
+                </div>
+                <h2 class="font-dm font-light text-3xl md:text-5xl tracking-tight mb-4">
+                    Frequently Asked <span class="hero-gradient">Questions</span>
+                </h2>
+            </div>
+
+            <div class="flex flex-col gap-3" id="faq-container">
+                <div class="faq-item bg-neutral-900/50 border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+                        <span class="text-sm font-medium pr-4">Who is this course for?</span>
+                        <span class="iconify text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" data-icon="mdi:plus" data-width="20"></span>
+                    </button>
+                    <div class="faq-answer px-5 text-sm text-neutral-400 leading-relaxed">
+                        This course is for anyone who wants to improve their English speaking skills — students, professionals, job seekers, or homemakers. Whether you're a complete beginner or want to polish your existing skills, there's something for everyone.
+                    </div>
+                </div>
+                <div class="faq-item bg-neutral-900/50 border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+                        <span class="text-sm font-medium pr-4">What is the class timing?</span>
+                        <span class="iconify text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" data-icon="mdi:plus" data-width="20"></span>
+                    </button>
+                    <div class="faq-answer px-5 text-sm text-neutral-400 leading-relaxed">
+                        Classes are held online from 9:00 PM to 9:45 PM (IST). The timing is designed to accommodate working professionals and students who are busy during the day.
+                    </div>
+                </div>
+                <div class="faq-item bg-neutral-900/50 border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+                        <span class="text-sm font-medium pr-4">Is this an online or offline class?</span>
+                        <span class="iconify text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" data-icon="mdi:plus" data-width="20"></span>
+                    </button>
+                    <div class="faq-answer px-5 text-sm text-neutral-400 leading-relaxed">
+                        All classes are conducted online via live video sessions. You can attend from anywhere using your phone, tablet, or laptop with an internet connection.
+                    </div>
+                </div>
+                <div class="faq-item bg-neutral-900/50 border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+                        <span class="text-sm font-medium pr-4">What if I miss a class?</span>
+                        <span class="iconify text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" data-icon="mdi:plus" data-width="20"></span>
+                    </button>
+                    <div class="faq-answer px-5 text-sm text-neutral-400 leading-relaxed">
+                        No worries! You can re-attend any missed class in a future batch completely free of charge. We also provide recorded sessions for revision.
+                    </div>
+                </div>
+                <div class="faq-item bg-neutral-900/50 border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+                        <span class="text-sm font-medium pr-4">How can I enroll and pay the fees?</span>
+                        <span class="iconify text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" data-icon="mdi:plus" data-width="20"></span>
+                    </button>
+                    <div class="faq-answer px-5 text-sm text-neutral-400 leading-relaxed">
+                        You can enroll by filling out the registration form on this page or by contacting us directly at <strong class="text-white">9457527881</strong>. Fee payment details will be shared upon registration via WhatsApp or UPI.
+                    </div>
+                </div>
+                <div class="faq-item bg-neutral-900/50 border border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+                        <span class="text-sm font-medium pr-4">Do I get a certificate?</span>
+                        <span class="iconify text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" data-icon="mdi:plus" data-width="20"></span>
+                    </button>
+                    <div class="faq-answer px-5 text-sm text-neutral-400 leading-relaxed">
+                        Yes! Upon successful completion of the course and assessments, you will receive a certificate from Zakariya Spoken English Classes that you can add to your resume or LinkedIn profile.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment Section -->
+    <section id="enroll" class="relative py-24">
+        <div class="glow-blob" style="bottom:-200px;left:50%;transform:translateX(-50%);"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 mb-6">
+                        <span class="text-emerald-400 text-xs font-medium">Enrollment</span>
+                    </div>
+                    <h2 class="font-dm font-light text-3xl md:text-5xl tracking-tight mb-6">
+                        Join the <span class="hero-gradient">Next Batch</span>
+                    </h2>
+                    <p class="text-neutral-400 text-base leading-relaxed mb-8">
+                        Fill in your details and we'll get back to you with enrollment confirmation and payment details within 24 hours.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-emerald-500/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
+                                <span class="text-emerald-400 text-sm font-medium">1</span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium mb-1">Fill the Form</div>
+                                <div class="text-xs text-neutral-500">Complete the registration with your details</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-emerald-500/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
+                                <span class="text-emerald-400 text-sm font-medium">2</span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium mb-1">Get Confirmation</div>
+                                <div class="text-xs text-neutral-500">Receive a call or WhatsApp with batch details</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-emerald-500/10 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5">
+                                <span class="text-emerald-400 text-sm font-medium">3</span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium mb-1">Start Learning</div>
+                                <div class="text-xs text-neutral-500">Join your first class and begin your journey</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-neutral-900/50 border border-white/10 rounded-2xl p-8">
+                    <h3 class="text-lg font-medium mb-6">Registration Form</h3>
+                    <form id="enroll-form" onsubmit="handleEnroll(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Full Name *</label>
+                            <input type="text" id="form-name" required placeholder="Enter your full name"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-500/50 transition-colors">
+                            <span class="text-xs text-red-400 hidden" id="name-error">Please enter your name</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Phone Number *</label>
+                            <input type="tel" id="form-phone" required placeholder="Enter your WhatsApp number"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-500/50 transition-colors">
+                            <span class="text-xs text-red-400 hidden" id="phone-error">Please enter a valid phone number</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Email Address</label>
+                            <input type="email" id="form-email" placeholder="Enter your email (optional)"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-500/50 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Current English Level</label>
+                            <select id="form-level"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-neutral-400 focus:outline-none focus:border-emerald-500/50 transition-colors appearance-none"
+                                style="background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23737373%22 d=%22M7 10l5 5 5-5z%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 12px center;">
+                                <option value="" class="bg-neutral-900">Select your level</option>
+                                <option value="beginner" class="bg-neutral-900">Beginner</option>
+                                <option value="intermediate" class="bg-neutral-900">Intermediate</option>
+                                <option value="advanced" class="bg-neutral-900">Advanced</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Which course are you interested in?</label>
+                            <select id="form-course"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-neutral-400 focus:outline-none focus:border-emerald-500/50 transition-colors appearance-none"
+                                style="background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23737373%22 d=%22M7 10l5 5 5-5z%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 12px center;">
+                                <option value="" class="bg-neutral-900">Select a course</option>
+                                <option value="spoken" class="bg-neutral-900">Spoken English</option>
+                                <option value="grammar" class="bg-neutral-900">Grammar & Vocabulary</option>
+                                <option value="listening" class="bg-neutral-900">Listening Skills</option>
+                                <option value="pronunciation" class="bg-neutral-900">Pronunciation Training</option>
+                                <option value="professional" class="bg-neutral-900">Professional English</option>
+                                <option value="all" class="bg-neutral-900">Complete Course (All Modules)</option>
+                            </select>
+                        </div>
+                        <button type="submit" id="submit-btn"
+                            class="w-full bg-white text-black text-sm font-medium py-3.5 rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-transform duration-150 flex items-center justify-center gap-2">
+                            <span id="submit-text">Submit Registration</span>
+                            <span id="submit-spinner" class="hidden w-4 h-4 border-2 border-black/20 border-t-black rounded-full animate-spin"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="relative py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-neutral-900/50 border border-white/10 rounded-2xl p-8 md:p-12">
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-4">
+                            <span class="iconify text-emerald-400" data-icon="mdi:phone-outline" data-width="24"></span>
+                        </div>
+                        <div class="text-sm font-medium mb-1">Call / WhatsApp</div>
+                        <a href="tel:+919457527881" class="text-neutral-400 text-sm hover:text-emerald-400 transition-colors">+91 9457527881</a>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4">
+                            <span class="iconify text-blue-400" data-icon="mdi:clock-outline" data-width="24"></span>
+                        </div>
+                        <div class="text-sm font-medium mb-1">Class Timing</div>
+                        <div class="text-neutral-400 text-sm">9:00 – 9:45 PM (IST)</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-4">
+                            <span class="iconify text-purple-400" data-icon="mdi:map-marker-outline" data-width="24"></span>
+                        </div>
+                        <div class="text-sm font-medium mb-1">Mode</div>
+                        <div class="text-neutral-400 text-sm">100% Online — Learn from Anywhere</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-10">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                            <span class="iconify text-emerald-400" data-icon="mdi:microphone" data-width="18"></span>
+                        </div>
+                        <span class="font-dm font-semibold text-lg tracking-tight">Zakariya<span class="text-emerald-400">English</span></span>
+                    </div>
+                    <p class="text-neutral-500 text-sm leading-relaxed max-w-sm mb-4">
+                        Empowering individuals with confident English communication skills. Trusted by 1000+ students across India.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:border-emerald-500/30 transition-colors">
+                            <span class="iconify text-neutral-400" data-icon="mdi:whatsapp" data-width="18"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:border-emerald-500/30 transition-colors">
+                            <span class="iconify text-neutral-400" data-icon="mdi:instagram" data-width="18"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:border-emerald-500/30 transition-colors">
+                            <span class="iconify text-neutral-400" data-icon="mdi:youtube" data-width="18"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:border-emerald-500/30 transition-colors">
+                            <span class="iconify text-neutral-400" data-icon="mdi:telegram" data-width="18"></span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-sm font-medium mb-4">Quick Links</div>
+                    <div class="flex flex-col gap-2">
+                        <a href="#home" class="text-sm text-neutral-500 hover:text-white transition-colors">Home</a>
+                        <a href="#about" class="text-sm text-neutral-500 hover:text-white transition-colors">About</a>
+                        <a href="#courses" class="text-sm text-neutral-500 hover:text-white transition-colors">Courses</a>
+                        <a href="#enroll" class="text-sm text-neutral-500 hover:text-white transition-colors">Enroll</a>
+                        <a href="#faq" class="text-sm text-neutral-500 hover:text-white transition-colors">FAQ</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-sm font-medium mb-4">Courses</div>
+                    <div class="flex flex-col gap-2">
+                        <a href="#courses" class="text-sm text-neutral-500 hover:text-white transition-colors">Spoken English</a>
+                        <a href="#courses" class="text-sm text-neutral-500 hover:text-white transition-colors">Grammar & Vocabulary</a>
+                        <a href="#courses" class="text-sm text-neutral-500 hover:text-white transition-colors">Listening Skills</a>
+                        <a href="#courses" class="text-sm text-neutral-500 hover:text-white transition-colors">Pronunciation</a>
+                        <a href="#courses" class="text-sm text-neutral-500 hover:text-white transition-colors">Professional English</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-neutral-600">© 2025 Zakariya Spoken English Classes. All rights reserved.</div>
+                <div class="flex items-center gap-1 text-xs text-neutral-600">
+                    Made with <span class="iconify text-red-500" data-icon="mdi:heart" data-width="12"></span> for better English
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        class="fixed bottom-6 right-6 z-50 w-10 h-10 bg-emerald-500/20 border border-emerald-500/30 rounded-full flex items-center justify-center opacity-0 pointer-events-none hover:bg-emerald-500/30 transition-colors">
+        <span class="iconify text-emerald-400" data-icon="mdi:chevron-up" data-width="20"></span>
+    </button>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/919457527881" target="_blank"
+        class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-transform duration-150">
+        <span class="iconify text-white" data-icon="mdi:whatsapp" data-width="26"></span>
+    </a>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="modal-content relative bg-neutral-900 border border-white/10 rounded-2xl p-8 max-w-sm w-full text-center">
+            <div class="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-5">
+                <span class="iconify text-emerald-400" data-icon="mdi:check-circle" data-width="32"></span>
+            </div>
+            <h3 class="text-xl font-medium mb-2">Registration Successful!</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                Thank you for enrolling! We'll contact you on WhatsApp within 24 hours with batch details and next steps.
+            </p>
+            <button onclick="closeModal()" class="bg-white text-black text-sm font-medium px-6 py-2.5 rounded-full hover:scale-105 active:scale-95 transition-transform duration-150">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                loader.style.transition = 'opacity 0.5s';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 800);
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll Spy & Active Nav
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        function updateActiveNav() {
+            const scrollY = window.scrollY + 100;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                if (scrollY >= top && scrollY < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active-nav');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active-nav');
+                        }
+                    });
+                }
+            });
+        }
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Back to Top
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.style.opacity = '1';
+                backToTop.style.pointerEvents = 'auto';
+                backToTop.style.transform = 'translateY(0)';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.pointerEvents = 'none';
+                backToTop.style.transform = 'translateY(10px)';
+            }
+        });
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const startTime = performance.now();
+                function updateCounter(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    counter.textContent = Math.round(eased * target) + (target >= 100 ? '+' : target === 98 ? '%' : target === 45 ? ' min' : '');
+                    if (progress < 1) requestAnimationFrame(updateCounter);
+                }
+                requestAnimationFrame(updateCounter);
+            });
+        }
+
+        // Intersection Observer for counters
+        const counterSection = document.getElementById('home');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        counterObserver.observe(counterSection);
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('#about, #courses, #features, #faq, #enroll');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            revealObserver.observe(el);
+        });
+
+        // Testimonial Slider
+        let currentTestimonial = 0;
+        const totalTestimonials = 3;
+        const track = document.getElementById('testimonial-track');
+        const dotsContainer = document.getElementById('testimonial-dots');
+
+        // Create dots
+        for (let i = 0; i < totalTestimonials; i++) {
+            const dot = document.createElement('button');
+            dot.className = `w-2 h-2 rounded-full transition-colors duration-300 ${i === 0 ? 'bg-emerald-400' : 'bg-white/20'}`;
+            dot.onclick = () => goToTestimonial(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            updateDots();
+        }
+
+        function moveTestimonial(dir) {
+            currentTestimonial = (currentTestimonial + dir + totalTestimonials) % totalTestimonials;
+            goToTestimonial(currentTestimonial);
+        }
+
+        function updateDots() {
+            dotsContainer.querySelectorAll('button').forEach((dot, i) => {
+                dot.className = `w-2 h-2 rounded-full transition-colors duration-300 ${i === currentTestimonial ? 'bg-emerald-400 w-6' : 'bg-white/20'}`;
+            });
+        }
+
+        // Auto-slide testimonials
+        setInterval(() => moveTestimonial(1), 5000);
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const icon = btn.querySelector('.faq-icon');
+            const isOpen = answer.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-icon').forEach(i => {
+                i.setAttribute('data-icon', 'mdi:plus');
+                i.style.transform = 'rotate(0deg)';
+            });
+
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.setAttribute('data-icon', 'mdi:minus');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Form Submission
+        function handleEnroll(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name');
+            const phone = document.getElementById('form-phone');
+            const nameError = document.getElementById('name-error');
+            const phoneError = document.getElementById('phone-error');
+            let valid = true;
+
+            // Reset
+            nameError.classList.add('hidden');
+            phoneError.classList.add('hidden');
+            name.style.borderColor = '';
+            phone.style.borderColor = '';
+
+            if (!name.value.trim()) {
+                nameError.classList.remove('hidden');
+                name.style.borderColor = '#f87171';
+                valid = false;
+            }
+
+            if (!phone.value.trim() || phone.value.trim().length < 10) {
+                phoneError.classList.remove('hidden');
+                phone.style.borderColor = '#f87171';
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            // Show spinner
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+            const submitSpinner = document.getElementById('submit-spinner');
+            submitBtn.disabled = true;
+            submitText.textContent = 'Submitting...';
+            submitSpinner.classList.remove('hidden');
+
+            // Simulate API call
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitText.textContent = 'Submit Registration';
+                submitSpinner.classList.add('hidden');
+
+                // Reset form
+                document.getElementById('enroll-form').reset();
+
+                // Show modal
+                const modal = document.getElementById('success-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }, 1500);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Toast notification helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-emerald-500/20 border-emerald-500/30' : 'bg-red-500/20 border-red-500/30';
+            const textColor = type === 'success' ? 'text-emerald-400' : 'text-red-400';
+            const icon = type === 'success' ? 'mdi:check-circle' : 'mdi:alert-circle';
+            toast.className = `toast flex items-center gap-3 ${bgColor} border rounded-xl px-4 py-3 backdrop-blur-sm`;
+            toast.innerHTML = `
+                <span class="iconify ${textColor}" data-icon="${icon}" data-width="18"></span>
+                <span class="text-sm ${textColor}">${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Navbar shrink on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.borderBottomColor = 'rgba(255,255,255,0.1)';
+            } else {
+                navbar.style.borderBottomColor = 'rgba(255,255,255,0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
